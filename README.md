@@ -11,6 +11,20 @@ Live dashboard: https://hizzui.github.io/b3-market-pulse/
 - `.github/workflows/daily_etl.yml` — Runs every 15 minutes during B3 trading hours (Mon–Fri, 10:00–18:45 BRT) and after close to refresh `data/b3_live.json` and SQLite/CSV artifacts.
 - `.github/workflows/deploy_pages.yml` — Builds `frontend/` and deploys it to GitHub Pages.
 
+## Screenshots
+
+### Overview — Portfolio vs Ibovespa
+![B3 Market Overview](./docs/screenshots/overview.png)
+
+### Assets & Weight Simulator
+![Assets and Portfolio Simulator](./docs/screenshots/assets.png)
+
+### Monthly Returns Heatmap & Correlation
+![Monthly Returns Matrix](./docs/screenshots/returns.png)
+
+### Risk, CAPM & Efficient Frontier
+![Risk and Efficient Frontier](./docs/screenshots/risk.png)
+
 ## Usage
 
 ### Backend & ETL (Python)
@@ -25,7 +39,7 @@ python -m backend.etl
 uvicorn backend.api:app --reload --port 8000
 
 # Run tests
-pytest tests/ -v
+python -m pytest tests/ -v
 ```
 
 ### Frontend (React / Vite)
