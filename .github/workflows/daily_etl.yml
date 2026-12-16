@@ -41,7 +41,7 @@ jobs:
 
       - name: Run Unit Tests
         run: |
-          pytest tests/ -v
+          python -m pytest tests/ -v
 
       - name: Commit and push updated market data
         run: |
