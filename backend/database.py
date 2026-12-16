@@ -24,6 +24,8 @@ DATA_DIR: Path = BASE_DIR / "data"
 DB_PATH: Path = DATA_DIR / "market_data.db"
 PRICES_CSV_PATH: Path = DATA_DIR / "historical_prices.csv"
 METRICS_CSV_PATH: Path = DATA_DIR / "asset_metrics.csv"
+LIVE_JSON_PATH: Path = DATA_DIR / "b3_live.json"
+FRONTEND_LIVE_JSON_PATH: Path = BASE_DIR / "frontend" / "public" / "data" / "b3_live.json"
 
 B3_ASSETS: Dict[str, str] = {
     "PETR4.SA": "Petrobras PN",

@@ -297,3 +297,17 @@ def test_api_invalid_timeframe_returns_400(populated_temp_db: Path) -> None:
     client = TestClient(app)
     response = client.get("/api/v1/metrics", params={"timeframe": "5Y"})
     assert response.status_code == 400
+
+
+def test_api_live_snapshot_endpoint(populated_temp_db: Path) -> None:
+    """Verify GET /api/v1/live returns live quotes, Selic rate, and aligned daily rows."""
+    client = TestClient(app)
+    response = client.get("/api/v1/live", params={"offline": "true", "force": "true"})
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["schema_version"] == 1
+    assert payload["selic_pct"] > 0
+    assert len(payload["historical_rows"]) == 252
+    for ticker in ALL_TICKERS:
+        assert ticker in payload["live_quotes"]
+        assert ticker in payload["historical_rows"][-1]

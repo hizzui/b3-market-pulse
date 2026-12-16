@@ -9,6 +9,7 @@ benchmarked against the Ibovespa (`^BVSP`).
 from __future__ import annotations
 
 import os
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -28,10 +29,16 @@ from backend.database import (
     query_asset_metrics,
 )
 from backend.etl import (
+    build_live_snapshot,
     compute_portfolio_analytics,
     ensure_populated_db,
+    extract_market_data_with_quotes,
+    fetch_selic_rate,
     run_etl_pipeline,
 )
+
+_LIVE_CACHE: Dict[str, Any] = {"ts": 0.0, "payload": None}
+_LIVE_CACHE_TTL_SEC = 60.0
 
 
 def get_active_db_path() -> Path:
@@ -395,6 +402,48 @@ def calculate_portfolio_get(
     )
 
 
+@app.get("/api/v1/live", tags=["Market Data"])
+def get_live_market_snapshot(
+    force: bool = Query(
+        default=False,
+        description="Bypass the 60-second in-memory cache and fetch fresh B3 quotes immediately.",
+    ),
+    offline: bool = Query(
+        default=False,
+        description="Use deterministic synthetic fallback data without querying upstream APIs.",
+    ),
+) -> Dict[str, Any]:
+    """
+    Return real-time B3 quotes, official BCB Selic rate, and aligned 1Y daily rows
+    for direct consumption by the frontend dashboard.
+    """
+    now = time.monotonic()
+    if (
+        not force
+        and not offline
+        and _LIVE_CACHE["payload"] is not None
+        and (now - float(_LIVE_CACHE["ts"])) < _LIVE_CACHE_TTL_SEC
+    ):
+        return _LIVE_CACHE["payload"]
+
+    wide_prices, updated_at, is_fallback, live_quotes = extract_market_data_with_quotes(
+        force_fallback=offline
+    )
+    selic_pct, selic_source = fetch_selic_rate(force_fallback=offline)
+    snapshot = build_live_snapshot(
+        wide_prices=wide_prices,
+        updated_at=updated_at,
+        is_fallback=is_fallback,
+        live_quotes=live_quotes,
+        selic_pct=selic_pct,
+        selic_source=selic_source,
+    )
+    if not offline:
+        _LIVE_CACHE["ts"] = now
+        _LIVE_CACHE["payload"] = snapshot
+    return snapshot
+
+
 @app.post("/api/v1/etl/refresh", response_model=ETLRefreshResponse, tags=["ETL"])
 def trigger_etl_refresh(
     offline: bool = Query(
@@ -405,4 +454,6 @@ def trigger_etl_refresh(
     """Trigger an on-demand ETL execution and refresh the SQLite database."""
     db_path = get_active_db_path()
     result = run_etl_pipeline(db_path=db_path, force_fallback=offline)
+    _LIVE_CACHE["ts"] = 0.0
+    _LIVE_CACHE["payload"] = None
     return ETLRefreshResponse(**result)
