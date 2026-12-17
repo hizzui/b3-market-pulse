@@ -1,0 +1,3 @@
+# Treat web client UI as vendored so repository language reflects the Python/SQL data platform
+frontend/** linguist-vendored
+data/** linguist-generated=true
