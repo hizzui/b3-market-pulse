@@ -1,0 +1,40 @@
+{
+  "schema": "star_schema_v1",
+  "generated_at": "2026-12-17T12:45:22.484187+00:00",
+  "source_database": "market_data.db",
+  "tables": {
+    "dim_assets": {
+      "rows": 6,
+      "primary_key": "ticker",
+      "file": "dim_assets.csv"
+    },
+    "dim_calendar": {
+      "rows": 249,
+      "primary_key": "date",
+      "file": "dim_calendar.csv"
+    },
+    "fact_daily_prices": {
+      "rows": 1245,
+      "foreign_keys": [
+        "date -> dim_calendar.date",
+        "ticker -> dim_assets.ticker"
+      ],
+      "file": "fact_daily_prices.csv"
+    },
+    "fact_asset_metrics": {
+      "rows": 24,
+      "foreign_keys": [
+        "ticker -> dim_assets.ticker"
+      ],
+      "file": "fact_asset_metrics.csv"
+    }
+  },
+  "sql_views": {
+    "vw_pbi_asset_summary": "Asset KPIs by timeframe with MA20 distance, drawdown, and return/vol ratio.",
+    "vw_pbi_daily_performance": "Daily fact table with close price, daily return %, MA20, rolling vol, and IBOV excess return.",
+    "vw_pbi_asset_class_summary": "Aggregated return and volatility statistics grouped by B3 asset class.",
+    "vw_pbi_volatility_alerts": "Rule-based drawdown, volatility, and trend-breakout signals for 1Y horizon.",
+    "vw_pbi_monthly_returns": "Monthly open/close returns per ticker for calendar return heatmaps."
+  },
+  "dax_file": "dax_measures.dax"
+}

@@ -1,0 +1,33 @@
+// =============================================================================
+// B3 Market & Portfolio Pulse — Power BI DAX Measures
+// Model: Star Schema (dim_assets, dim_calendar, fact_daily_prices, fact_asset_metrics)
+// =============================================================================
+
+Latest Close Price =
+VAR MaxDate = MAX ( fact_daily_prices[date] )
+RETURN
+    CALCULATE (
+        AVERAGE ( fact_daily_prices[close_price] ),
+        fact_daily_prices[date] = MaxDate
+    )
+
+Avg Daily Return % =
+AVERAGE ( fact_daily_prices[daily_return_pct] )
+
+Avg Excess Return vs IBOV % =
+AVERAGE ( fact_daily_prices[excess_return_vs_ibov_pct] )
+
+Portfolio Period Return % =
+AVERAGE ( fact_asset_metrics[period_return_pct] )
+
+Portfolio Annualized Volatility % =
+AVERAGE ( fact_asset_metrics[annualized_volatility_pct] )
+
+Return to Volatility Ratio =
+DIVIDE ( [Portfolio Period Return %], [Portfolio Annualized Volatility %], 0 )
+
+Worst Drawdown % =
+MIN ( fact_asset_metrics[drawdown_from_peak_pct] )
+
+Active Assets Tracked =
+DISTINCTCOUNT ( dim_assets[ticker] )

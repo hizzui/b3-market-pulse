@@ -1,0 +1,104 @@
+{
+  "generated_at": "2026-12-17T12:45:22.513936+00:00",
+  "data_updated_at": "2026-12-17 09:45 BRT",
+  "is_fallback": false,
+  "overall_status": "PASS",
+  "quality_score_pct": 100.0,
+  "summary": {
+    "total_checks": 9,
+    "passed": 9,
+    "warnings": 0,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "id": "dq_ticker_completeness",
+      "name": "Tracked B3 Ticker Completeness",
+      "status": "PASS",
+      "passed": true,
+      "severity": "FAIL",
+      "details": "All 6 tickers present.",
+      "metric": {
+        "expected": 6,
+        "missing": []
+      }
+    },
+    {
+      "id": "dq_min_history",
+      "name": "Minimum Trading-Day History",
+      "status": "PASS",
+      "passed": true,
+      "severity": "FAIL",
+      "details": "Dataset contains 249 trading sessions (threshold >= 30).",
+      "metric": 249
+    },
+    {
+      "id": "dq_no_null_prices",
+      "name": "Zero Null Closing Prices",
+      "status": "PASS",
+      "passed": true,
+      "severity": "FAIL",
+      "details": "Found 0 null cells across price matrix.",
+      "metric": 0
+    },
+    {
+      "id": "dq_positive_prices",
+      "name": "Strictly Positive Price Domain",
+      "status": "PASS",
+      "passed": true,
+      "severity": "FAIL",
+      "details": "Found 0 non-positive price records.",
+      "metric": 0
+    },
+    {
+      "id": "dq_monotonic_dates",
+      "name": "Unique Strictly Increasing Trading Dates",
+      "status": "PASS",
+      "passed": true,
+      "severity": "FAIL",
+      "details": "Date index is unique and monotonically sorted.",
+      "metric": true
+    },
+    {
+      "id": "dq_return_outliers",
+      "name": "Single-Day Return Outlier Guard (<= 25%)",
+      "status": "PASS",
+      "passed": true,
+      "severity": "WARN",
+      "details": "No abnormal single-day return spikes detected.",
+      "metric": []
+    },
+    {
+      "id": "dq_benchmark_integrity",
+      "name": "Ibovespa (^BVSP) Benchmark Integrity",
+      "status": "PASS",
+      "passed": true,
+      "severity": "FAIL",
+      "details": "Ibovespa benchmark series aligned with all asset dates.",
+      "metric": true
+    },
+    {
+      "id": "dq_sqlite_fk",
+      "name": "SQLite Foreign Key Integrity",
+      "status": "PASS",
+      "passed": true,
+      "severity": "FAIL",
+      "details": "Zero foreign key violations.",
+      "metric": 0
+    },
+    {
+      "id": "dq_sqlite_tables",
+      "name": "Normalized Relational Tables Populated",
+      "status": "PASS",
+      "passed": true,
+      "severity": "FAIL",
+      "details": "assets=6, prices=1494, asset_metrics=24, etl_metadata=1",
+      "metric": {
+        "assets": 6,
+        "prices": 1494,
+        "asset_metrics": 24,
+        "etl_metadata": 1
+      }
+    }
+  ]
+}
