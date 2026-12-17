@@ -1,6 +1,0 @@
-{
-  "name": "B3 Market Pulse & Python Hub",
-  "description": "Dashboard executivo bilíngue (PT-BR / EN) focado no mercado financeiro brasileiro da B3: monitoramento de ações e FIIs contra o Ibovespa (^BVSP), retornos mensais, fronteira eficiente, risco de cauda e relatórios CSV.",
-  "requestFramePermissions": [],
-  "majorCapabilities": []
-}

@@ -20,7 +20,6 @@ import {
 } from './data/b3LiveService';
 import { Sidebar } from './components/Sidebar';
 import { ICON } from './components/PageKit';
-import { WelcomePage } from './pages/WelcomePage';
 import { B3OverviewPage } from './pages/B3OverviewPage';
 import { B3AssetsPage } from './pages/B3AssetsPage';
 import { B3ReturnsPage } from './pages/B3ReturnsPage';
@@ -47,7 +46,6 @@ export default function App() {
     }
   });
 
-  const [showWelcome, setShowWelcome] = useState(true);
   const [activePage, setActivePage] = useState<B3PageId>('overview');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
@@ -119,7 +117,6 @@ export default function App() {
   };
 
   useEffect(() => {
-    if (showWelcome) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -132,7 +129,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [showWelcome]);
+  }, []);
 
   const analytics = useMemo(
     () => computeB3Portfolio(selectedTickers, timeframe, initialCapital, selicPct, weights),
@@ -179,14 +176,6 @@ export default function App() {
       }
       return [...prev, ticker];
     });
-  };
-
-  const handleEnterDashboard = (targetPage: B3PageId = 'overview', ticker?: B3AssetTicker) => {
-    setActivePage(targetPage);
-    if (ticker) {
-      setInspectedTicker(ticker);
-    }
-    setShowWelcome(false);
   };
 
   const handleInspectAsset = (ticker: B3AssetTicker) => {
@@ -240,20 +229,12 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {showWelcome ? (
-        <WelcomePage
-          lang={lang}
-          onChangeLang={setLang}
-          onEnterDashboard={handleEnterDashboard}
-        />
-      ) : (
-        <div className="min-h-screen flex bg-[#f8fafc] text-[#272c30]">
+      <div className="min-h-screen flex bg-[#f8fafc] text-[#272c30]">
           <Sidebar
             lang={lang}
             activePage={activePage}
             onSelectPage={setActivePage}
             onOpenCommandPalette={() => setCmdOpen(true)}
-            onBackToWelcome={() => setShowWelcome(true)}
             alertsCount={alertsCount}
             mobileOpen={mobileMenuOpen}
             onCloseMobile={() => setMobileMenuOpen(false)}
@@ -621,8 +602,7 @@ export default function App() {
               </motion.div>
             )}
           </AnimatePresence>
-        </div>
-      )}
+      </div>
     </MotionConfig>
   );
 }

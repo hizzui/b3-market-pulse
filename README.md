@@ -1,63 +1,62 @@
-# b3-market-pulse
+# B3 Market & Portfolio Pulse
 
-B3 market analytics dashboard and automated ETL pipeline tracking Brazilian equities and FIIs (`PETR4.SA`, `VALE3.SA`, `ITUB4.SA`, `WEGE3.SA`, `MXRF11.SA`) against the Ibovespa (`^BVSP`) benchmark and the official BCB Selic rate.
+Python data engineering, SQL analytics, FastAPI, and Power BI Star-Schema platform for Brazilian B3 equities and FIIs (`PETR4.SA`, `VALE3.SA`, `ITUB4.SA`, `WEGE3.SA`, `MXRF11.SA`) benchmarked against the Ibovespa (`^BVSP`) and the official BCB Selic rate.
 
-Live dashboard: https://hizzui.github.io/b3-market-pulse/
+Live dashboard (GitHub Pages): https://hizzui.github.io/b3-market-pulse/
 
-- `frontend/` — React 19 + TypeScript + Vite executive dashboard (portfolio simulation, Markowitz efficient frontier, monthly returns heatmap, risk/VaR, market alerts, CSV export) that syncs live data from `data/b3_live.json` or the FastAPI service.
-- `backend/etl.py` — ETL pipeline pulling 1Y daily closes and intraday B3 quotes via Yahoo Finance plus the official Selic rate from Banco Central (`BCB SGS 432`), writing SQLite (`data/market_data.db`), CSVs, and `data/b3_live.json`.
-- `backend/api.py` — FastAPI service exposing `/api/v1/live` (60s-cached real-time B3 snapshot), `/api/v1/prices`, `/api/v1/metrics`, `/api/v1/portfolio/analytics`, and `/api/v1/etl/refresh`.
-- `app.py` — Legacy Streamlit dashboard backed by `data/market_data.db`.
-- `.github/workflows/daily_etl.yml` — Runs every 15 minutes during B3 trading hours (Mon–Fri, 10:00–18:45 BRT) and after close to refresh `data/b3_live.json` and SQLite/CSV artifacts.
-- `.github/workflows/deploy_pages.yml` — Builds `frontend/` and deploys it to GitHub Pages.
+![Executive Overview](docs/screenshots/overview.png)
 
-## Screenshots
+![Assets & Portfolio](docs/screenshots/assets.png)
 
-### Overview — Portfolio vs Ibovespa
-![B3 Market Overview](./docs/screenshots/overview.png)
+![Monthly Returns](docs/screenshots/returns.png)
 
-### Assets & Weight Simulator
-![Assets and Portfolio Simulator](./docs/screenshots/assets.png)
+![Risk & Efficient Frontier](docs/screenshots/risk.png)
 
-### Monthly Returns Heatmap & Correlation
-![Monthly Returns Matrix](./docs/screenshots/returns.png)
+## Components
 
-### Risk, CAPM & Efficient Frontier
-![Risk and Efficient Frontier](./docs/screenshots/risk.png)
+- `backend/etl.py` - Automated ETL pipeline extracting daily B3 prices and intraday quotes from Yahoo Finance plus the official Selic rate from Banco Central (BCB SGS 432), computing returns, MA20, and rolling 20-day volatility, and loading into SQLite, CSV, and JSON.
+- `backend/database.py` - Normalized SQLite schema (`assets`, `prices`, `asset_metrics`, `etl_metadata`) with foreign-key enforcement and WAL mode.
+- `sql/analytics_views.sql` - Analytical SQL views (`vw_pbi_asset_summary`, `vw_pbi_daily_performance`, `vw_pbi_asset_class_summary`, `vw_pbi_volatility_alerts`, `vw_pbi_monthly_returns`) ready for SQLite and BI tools.
+- `backend/powerbi_export.py` - Exports a Power BI Star Schema (`data/powerbi/`: `dim_assets.csv`, `dim_calendar.csv`, `fact_daily_prices.csv`, `fact_asset_metrics.csv`, `dax_measures.dax`, `powerbi_model.json`).
+- `backend/quant_analytics.py` - Pandas and NumPy quantitative engine computing Sharpe, Sortino, Max Drawdown, Calmar, Beta, Alpha vs Ibovespa, VaR/CVaR 95%, Pearson correlation matrix, Monte Carlo Markowitz frontier, and risk alerts.
+- `backend/backtester.py` - Walk-forward rebalancing backtester comparing `buy_and_hold`, `monthly`, `quarterly`, and `risk_parity` strategies with configurable transaction costs in basis points.
+- `backend/data_quality.py` - Automated data-quality validation suite checking ticker completeness, null/non-positive prices, monotonic dates, single-day outlier spikes, and SQLite foreign-key integrity.
+- `backend/report_generator.py` - Generates a Markdown executive brief (`data/reports/b3_executive_summary.md`) combining risk scorecards, strategy backtests, correlations, and quality scores.
+- `backend/api.py` - FastAPI service exposing market feeds, portfolio simulations, risk profiles, correlation matrix, efficient frontier, backtesting, allowlisted SQL views, Power BI model metadata, and data-quality reports.
+- `backend/cli.py` - Command-line interface (`etl`, `risk`, `corr`, `backtest`, `sql`, `powerbi`, `quality`, `report`).
+- `app.py` - Interactive Streamlit analytics app backed directly by SQLite and Pandas.
+- `frontend/` - Lightweight React + TypeScript client consuming `data/b3_live.json` on GitHub Pages or the live FastAPI backend.
+- `tests/` - Pytest suites covering ETL, SQL views, Power BI exports, quant analytics, backtester, data quality, CLI, and FastAPI endpoints.
 
 ## Usage
 
-### Backend & ETL (Python)
+### Run the ETL pipeline and CLI
 
 ```bash
-pip install -r requirements.txt
+python -m backend.cli etl
+python -m backend.cli risk --timeframe 1Y
+python -m backend.cli backtest --strategy compare
+python -m backend.cli sql vw_pbi_asset_summary --timeframe 1Y
+python -m backend.cli powerbi
+python -m backend.cli quality
+python -m backend.cli report
+```
 
-# Refresh local SQLite, CSVs, and data/b3_live.json
-python -m backend.etl
+### Start FastAPI or Streamlit
 
-# Run FastAPI live server (http://127.0.0.1:8000/docs)
+```bash
 uvicorn backend.api:app --reload --port 8000
-
-# Run tests
-python -m pytest tests/ -v
+streamlit run app.py
 ```
 
-### Frontend (React / Vite)
+### Run tests
 
 ```bash
-cd frontend
-npm install
-npm run dev
-```
-
-To point the frontend at a local FastAPI instance instead of the GitHub Actions JSON feed:
-
-```bash
-VITE_API_URL=http://127.0.0.1:8000 npm run dev
+pytest tests/ -v
 ```
 
 ## Notes
 
-- On GitHub Pages, the dashboard reads `data/b3_live.json` directly from the repository (`raw.githubusercontent.com`) and polls every 60 seconds, so 15-minute ETL updates appear without rebuilding the frontend.
-- GitHub Actions scheduled cron runs have a small platform jitter (typically 1–5 minutes).
-- If Yahoo Finance is unreachable, the ETL falls back to a deterministic offline dataset and marks `is_fallback: true` in the payload.
+- `.github/workflows/daily_etl.yml` runs every 15 minutes during B3 trading hours (Mon-Fri, 13:00-21:45 UTC) and once after close (22:00 UTC), refreshing SQLite, Power BI CSVs, quality reports, and `data/b3_live.json`.
+- `.github/workflows/ci.yml` runs the full `pytest` suite on every push and pull request.
+- If Yahoo Finance or BCB APIs are unreachable, the ETL falls back to deterministic synthetic prices and marks `is_fallback: true` across SQLite, JSON, and API responses.

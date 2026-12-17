@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  ArrowLeft,
   Bell,
   Briefcase,
   CalendarRange,
@@ -19,7 +18,6 @@ interface SidebarProps {
   activePage: B3PageId;
   onSelectPage: (page: B3PageId) => void;
   onOpenCommandPalette: () => void;
-  onBackToWelcome: () => void;
   alertsCount: number;
   mobileOpen: boolean;
   onCloseMobile: () => void;
@@ -30,7 +28,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   activePage,
   onSelectPage,
   onOpenCommandPalette,
-  onBackToWelcome,
   alertsCount,
   mobileOpen,
   onCloseMobile,
@@ -198,17 +195,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Quiet Footer */}
       <div className="border-t border-[#e3e8ea] px-3 py-3 space-y-1.5">
-        <button
-          type="button"
-          onClick={() => {
-            onCloseMobile();
-            onBackToWelcome();
-          }}
-          className="flex w-full items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-[13px] text-[#475569] hover:bg-[#f8fafc] hover:text-[#272c30] transition-colors"
-        >
-          <ArrowLeft className="h-3.5 w-3.5 text-[#60737a] shrink-0" {...ICON} />
-          <span className="truncate">{t.nav.backWelcome}</span>
-        </button>
         <div className="px-2.5 text-[11px] text-[#60737a] num">{t.nav.footerSource}</div>
       </div>
     </div>

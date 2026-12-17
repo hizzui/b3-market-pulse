@@ -27,6 +27,9 @@ import pandas as pd
 import requests
 import yfinance as yf
 
+from backend.data_quality import QUALITY_REPORT_PATH, run_data_quality_suite
+from backend.powerbi_export import POWERBI_DIR, apply_sql_views, export_powerbi_star_schema
+from backend.report_generator import SUMMARY_MD_PATH, generate_executive_markdown
 from backend.database import (
     ALL_TICKERS,
     B3_ASSETS,
@@ -727,6 +730,14 @@ def run_etl_pipeline(
         live_json_path=target_live_json,
     )
 
+    apply_sql_views(db_path=db_path)
+    pbi_dir = POWERBI_DIR if db_path == DB_PATH else db_path.parent / "powerbi"
+    pbi_model = export_powerbi_star_schema(db_path=db_path, out_dir=pbi_dir)
+    dq_path = QUALITY_REPORT_PATH if db_path == DB_PATH else db_path.parent / "data_quality_report.json"
+    dq_report = run_data_quality_suite(db_path=db_path, report_path=dq_path)
+    summary_md = SUMMARY_MD_PATH if db_path == DB_PATH else db_path.parent / "b3_executive_summary.md"
+    generate_executive_markdown(db_path=db_path, selic_pct=selic_pct, output_path=summary_md)
+
     result = {
         "status": "success",
         "updated_at": updated_at,
@@ -737,6 +748,8 @@ def run_etl_pipeline(
         "db_path": str(db_path),
         "selic_pct": selic_pct,
         "market_status": live_snapshot["market_status"],
+        "powerbi_tables": list(pbi_model["tables"].keys()),
+        "quality_score_pct": dq_report["quality_score_pct"],
     }
     logger.info("ETL pipeline completed successfully: %s", result)
     return result

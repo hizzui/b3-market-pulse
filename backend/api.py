@@ -36,6 +36,20 @@ from backend.etl import (
     fetch_selic_rate,
     run_etl_pipeline,
 )
+from backend.backtester import compare_all_strategies, run_rebalance_backtest
+from backend.data_quality import run_data_quality_suite
+from backend.powerbi_export import (
+    ALLOWED_SQL_VIEWS,
+    POWERBI_DIR,
+    export_powerbi_star_schema,
+    query_sql_view,
+)
+from backend.quant_analytics import (
+    compute_asset_risk_profiles,
+    compute_correlation_matrix,
+    detect_market_alerts,
+    simulate_efficient_frontier,
+)
 
 _LIVE_CACHE: Dict[str, Any] = {"ts": 0.0, "payload": None}
 _LIVE_CACHE_TTL_SEC = 60.0
@@ -457,3 +471,149 @@ def trigger_etl_refresh(
     _LIVE_CACHE["ts"] = 0.0
     _LIVE_CACHE["payload"] = None
     return ETLRefreshResponse(**result)
+
+
+# ---------------------------------------------------------------------------
+# Quantitative Analytics, SQL Views & Power BI Star-Schema Endpoints
+# ---------------------------------------------------------------------------
+
+@app.get("/api/v1/analytics/risk-profile", tags=["Quantitative Analytics"])
+def get_risk_profile(
+    timeframe: str = Query(default="1Y", description="Lookback window: '1M', '3M', '6M', or '1Y'."),
+    selic_pct: float = Query(default=13.75, ge=0.0, le=50.0),
+) -> Dict[str, Any]:
+    """Compute Sharpe, Sortino, Max Drawdown, Calmar, Beta, Alpha, and VaR/CVaR 95% per B3 asset."""
+    wide_df, _, _ = ensure_populated_db(db_path=get_active_db_path())
+    return compute_asset_risk_profiles(
+        wide_prices=wide_df,
+        timeframe=timeframe,
+        selic_annual_pct=selic_pct,
+    )
+
+
+@app.get("/api/v1/analytics/correlation", tags=["Quantitative Analytics"])
+def get_correlation_matrix(
+    timeframe: str = Query(default="1Y", description="Lookback window: '1M', '3M', '6M', or '1Y'."),
+) -> Dict[str, Any]:
+    """Return Pearson daily-return correlation matrix and ranked asset pairs across B3 + Ibovespa."""
+    wide_df, _, _ = ensure_populated_db(db_path=get_active_db_path())
+    return compute_correlation_matrix(wide_prices=wide_df, timeframe=timeframe)
+
+
+@app.get("/api/v1/analytics/frontier", tags=["Quantitative Analytics"])
+def get_efficient_frontier(
+    timeframe: str = Query(default="1Y"),
+    selic_pct: float = Query(default=13.75, ge=0.0, le=50.0),
+    simulations: int = Query(default=1000, ge=100, le=3000),
+) -> Dict[str, Any]:
+    """Run Monte Carlo Markowitz optimization returning Max-Sharpe, Min-Vol, Equal-Weight, and Risk-Parity weights."""
+    wide_df, _, _ = ensure_populated_db(db_path=get_active_db_path())
+    return simulate_efficient_frontier(
+        wide_prices=wide_df,
+        timeframe=timeframe,
+        selic_annual_pct=selic_pct,
+        simulations=simulations,
+    )
+
+
+@app.get("/api/v1/analytics/alerts", tags=["Quantitative Analytics"])
+def get_market_alerts(
+    timeframe: str = Query(default="1Y"),
+    selic_pct: float = Query(default=13.75, ge=0.0, le=50.0),
+) -> Dict[str, Any]:
+    """Detect drawdown breaches, elevated volatility, and MA20 trend divergences across tracked B3 assets."""
+    wide_df, updated_at, _ = ensure_populated_db(db_path=get_active_db_path())
+    alerts = detect_market_alerts(
+        wide_prices=wide_df,
+        timeframe=timeframe,
+        selic_annual_pct=selic_pct,
+    )
+    return {"timeframe": timeframe.upper(), "updated_at": updated_at, "count": len(alerts), "alerts": alerts}
+
+
+@app.get("/api/v1/sql/views", tags=["SQL & Power BI"])
+def list_sql_views() -> Dict[str, Any]:
+    """List available analytical SQL views installed on SQLite."""
+    return {
+        "views": [
+            {"name": name, "description": desc}
+            for name, desc in ALLOWED_SQL_VIEWS.items()
+        ]
+    }
+
+
+@app.get("/api/v1/sql/views/{view_name}", tags=["SQL & Power BI"])
+def read_sql_view(
+    view_name: str,
+    limit: int = Query(default=100, ge=1, le=2000),
+    ticker: Optional[str] = Query(default=None),
+    timeframe: Optional[str] = Query(default=None),
+) -> Dict[str, Any]:
+    """Query an allowlisted analytical SQL view directly from SQLite."""
+    db_path = get_active_db_path()
+    ensure_populated_db(db_path=db_path)
+    try:
+        rows = query_sql_view(
+            view_name=view_name,
+            db_path=db_path,
+            limit=limit,
+            ticker=ticker,
+            timeframe=timeframe,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    return {"view": view_name, "row_count": len(rows), "rows": rows}
+
+
+@app.get("/api/v1/powerbi/model", tags=["SQL & Power BI"])
+def get_powerbi_star_schema() -> Dict[str, Any]:
+    """Export and return metadata for the Power BI Star Schema tables and DAX measures."""
+    db_path = get_active_db_path()
+    ensure_populated_db(db_path=db_path)
+    out_dir = POWERBI_DIR if db_path == DB_PATH else db_path.parent / "powerbi"
+    return export_powerbi_star_schema(db_path=db_path, out_dir=out_dir)
+
+
+@app.get("/api/v1/quality/report", tags=["Data Quality"])
+def get_data_quality_report() -> Dict[str, Any]:
+    """Run automated data-quality & relational integrity checks against the active SQLite database."""
+    db_path = get_active_db_path()
+    ensure_populated_db(db_path=db_path)
+    return run_data_quality_suite(db_path=db_path, report_path=None)
+
+
+@app.get("/api/v1/analytics/backtest", tags=["Quantitative Analytics"])
+def get_rebalance_backtest(
+    strategy: str = Query(default="monthly", description="buy_and_hold | monthly | quarterly | risk_parity"),
+    timeframe: str = Query(default="1Y"),
+    initial_capital: float = Query(default=100_000.0, ge=100.0, le=100_000_000.0),
+    cost_bps: float = Query(default=10.0, ge=0.0, le=200.0),
+) -> Dict[str, Any]:
+    """Run walk-forward portfolio rebalancing backtest with turnover and transaction costs."""
+    wide_df, _, _ = ensure_populated_db(db_path=get_active_db_path())
+    try:
+        return run_rebalance_backtest(
+            wide_prices=wide_df,
+            timeframe=timeframe,
+            strategy=strategy,
+            initial_capital=initial_capital,
+            transaction_cost_bps=cost_bps,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/api/v1/analytics/backtest/compare", tags=["Quantitative Analytics"])
+def get_backtest_comparison(
+    timeframe: str = Query(default="1Y"),
+    initial_capital: float = Query(default=100_000.0, ge=100.0, le=100_000_000.0),
+    cost_bps: float = Query(default=10.0, ge=0.0, le=200.0),
+) -> Dict[str, Any]:
+    """Compare Buy & Hold, Monthly, Quarterly, and Risk-Parity rebalancing strategies side-by-side."""
+    wide_df, _, _ = ensure_populated_db(db_path=get_active_db_path())
+    return compare_all_strategies(
+        wide_prices=wide_df,
+        timeframe=timeframe,
+        initial_capital=initial_capital,
+        transaction_cost_bps=cost_bps,
+    )
