@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T12:45:22.513936+00:00",
-  "data_updated_at": "2026-12-17 09:45 BRT",
+  "generated_at": "2026-12-17T18:17:02.508945+00:00",
+  "data_updated_at": "2026-12-17 15:16 BRT",
   "is_fallback": false,
   "overall_status": "PASS",
   "quality_score_pct": 100.0,
@@ -29,8 +29,8 @@
       "status": "PASS",
       "passed": true,
       "severity": "FAIL",
-      "details": "Dataset contains 249 trading sessions (threshold >= 30).",
-      "metric": 249
+      "details": "Dataset contains 248 trading sessions (threshold >= 30).",
+      "metric": 248
     },
     {
       "id": "dq_no_null_prices",
@@ -92,10 +92,10 @@
       "status": "PASS",
       "passed": true,
       "severity": "FAIL",
-      "details": "assets=6, prices=1494, asset_metrics=24, etl_metadata=1",
+      "details": "assets=6, prices=1488, asset_metrics=24, etl_metadata=1",
       "metric": {
         "assets": 6,
-        "prices": 1494,
+        "prices": 1488,
         "asset_metrics": 24,
         "etl_metadata": 1
       }
