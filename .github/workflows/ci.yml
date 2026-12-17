@@ -18,4 +18,4 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt
       - name: Run ETL, SQL, Quant Analytics, Power BI & FastAPI tests
-        run: pytest tests/ -v
+        run: python -m pytest tests/ -v
