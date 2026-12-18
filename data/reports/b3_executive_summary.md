@@ -1,7 +1,7 @@
 # B3 Market & Portfolio Pulse — Executive Summary (1Y)
 
-- **Generated (UTC):** 2026-12-18 01:03
-- **Market Data Timestamp:** 2026-12-17 22:03 BRT (Live Yahoo Finance)
+- **Generated (UTC):** 2026-12-18 18:00
+- **Market Data Timestamp:** 2026-12-18 15:00 BRT (Live Yahoo Finance)
 - **Risk-Free Benchmark (Selic):** 13.75% p.a.
 - **Data Quality Score:** 100.0% (PASS)
 
@@ -9,31 +9,31 @@
 
 | Ticker | Asset | Close (R$) | Return % | Ann. Vol % | Sharpe | Sortino | Max DD % | Beta | VaR 95% |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `PETR4.SA` | Petrobras PN | 40.09 | +45.70% | 32.10% | 0.96 | 0.91 | -32.88% | 0.53 | -2.95% |
-| `ITUB4.SA` | Itaú Unibanco PN | 38.31 | +3.55% | 31.58% | -0.14 | -0.13 | -25.41% | 1.13 | -2.63% |
-| `WEGE3.SA` | WEG ON | 47.00 | -2.57% | 31.24% | -0.34 | -0.36 | -22.50% | 0.35 | -2.68% |
-| `VALE3.SA` | Vale ON | 55.10 | -19.27% | 29.88% | -1.01 | -0.97 | -37.70% | 0.43 | -3.33% |
-| `MXRF11.SA` | Maxi Renda FII | 8.31 | -0.59% | 12.40% | -1.03 | -1.05 | -11.29% | 0.20 | -1.01% |
+| `PETR4.SA` | Petrobras PN | 40.60 | +48.41% | 32.11% | 1.01 | 0.96 | -32.88% | 0.53 | -2.95% |
+| `ITUB4.SA` | Itaú Unibanco PN | 38.43 | +3.34% | 31.58% | -0.14 | -0.14 | -25.41% | 1.13 | -2.63% |
+| `WEGE3.SA` | WEG ON | 47.24 | -2.47% | 31.24% | -0.34 | -0.36 | -22.50% | 0.35 | -2.68% |
+| `MXRF11.SA` | Maxi Renda FII | 8.46 | +0.99% | 12.53% | -0.89 | -0.91 | -11.29% | 0.20 | -1.01% |
+| `VALE3.SA` | Vale ON | 54.68 | -20.09% | 29.89% | -1.05 | -1.01 | -37.70% | 0.43 | -3.33% |
 
 ## 2. Rebalancing Strategy Backtest (R$ 100,000 Initial Capital)
 
 | Strategy | Final Capital (R$) | Return % | Ann. Vol % | Sharpe | Max DD % | Alpha vs IBOV | Costs (R$) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `monthly` | 107,538.56 | +7.54% | 18.87% | -0.20 | -20.52% | +2.64% | 40.98 |
-| `quarterly` | 107,047.96 | +7.05% | 18.80% | -0.22 | -20.99% | +2.15% | 19.14 |
-| `buy_and_hold` | 106,849.18 | +6.85% | 19.12% | -0.23 | -22.10% | +1.96% | 0.00 |
-| `risk_parity` | 106,943.72 | +6.94% | 18.75% | -0.23 | -21.14% | +2.05% | 149.08 |
+| `monthly` | 107,744.87 | +7.74% | 18.87% | -0.19 | -20.52% | +3.34% | 40.97 |
+| `buy_and_hold` | 107,297.23 | +7.30% | 19.13% | -0.20 | -22.12% | +2.90% | 0.00 |
+| `risk_parity` | 107,536.89 | +7.54% | 18.79% | -0.20 | -21.14% | +3.14% | 158.55 |
+| `quarterly` | 107,269.32 | +7.27% | 18.80% | -0.21 | -20.99% | +2.87% | 19.16 |
 
 ## 3. Markowitz Max-Sharpe Optimal Allocation
 
-- **Expected Return:** 36.80% | **Volatility:** 27.39% | **Sharpe:** 0.84
+- **Expected Return:** 38.40% | **Volatility:** 27.41% | **Sharpe:** 0.90
 - **Weights:** PETR4.SA: 82.8%, VALE3.SA: 0.9%, ITUB4.SA: 9.6%, WEGE3.SA: 2.5%, MXRF11.SA: 4.2%
 
 ## 4. Top Return Correlations
 
 - `ITUB4.SA` vs `^BVSP`: **+0.893** (HIGH_POSITIVE)
 - `PETR4.SA` vs `^BVSP`: **+0.410** (MODERATE)
-- `MXRF11.SA` vs `^BVSP`: **+0.406** (MODERATE)
+- `MXRF11.SA` vs `^BVSP`: **+0.401** (MODERATE)
 
 ## 5. Active Technical & Risk Alerts
 

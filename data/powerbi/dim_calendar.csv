@@ -1,5 +1,4 @@
 date,year,quarter,month,month_name,year_month,day_of_week,is_month_end
-2025-12-17,2025,Q4,12,Dec,2025-12,Wed,0
 2025-12-18,2025,Q4,12,Dec,2025-12,Thu,0
 2025-12-19,2025,Q4,12,Dec,2025-12,Fri,0
 2025-12-22,2025,Q4,12,Dec,2025-12,Mon,0
@@ -247,3 +246,4 @@ date,year,quarter,month,month_name,year_month,day_of_week,is_month_end
 2026-12-15,2026,Q4,12,Dec,2026-12,Tue,0
 2026-12-16,2026,Q4,12,Dec,2026-12,Wed,0
 2026-12-17,2026,Q4,12,Dec,2026-12,Thu,0
+2026-12-18,2026,Q4,12,Dec,2026-12,Fri,0
