@@ -1,7 +1,7 @@
 # B3 Market & Portfolio Pulse — Executive Summary (1Y)
 
-- **Generated (UTC):** 2026-12-22 19:51
-- **Market Data Timestamp:** 2026-12-22 16:51 BRT (Fallback)
+- **Generated (UTC):** 2026-12-23 00:15
+- **Market Data Timestamp:** 2026-12-22 21:15 BRT (Fallback)
 - **Risk-Free Benchmark (Selic):** 13.75% p.a.
 - **Data Quality Score:** 100.0% (PASS)
 
@@ -19,10 +19,10 @@
 
 | Strategy | Final Capital (R$) | Return % | Ann. Vol % | Sharpe | Max DD % | Alpha vs IBOV | Costs (R$) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `monthly` | 106,993.52 | +6.99% | 12.35% | -0.43 | -9.64% | -6.50% | 23.76 |
-| `quarterly` | 107,004.67 | +7.00% | 12.36% | -0.43 | -9.72% | -6.49% | 11.38 |
+| `monthly` | 107,492.22 | +7.49% | 12.34% | -0.39 | -9.47% | -6.00% | 26.22 |
+| `quarterly` | 106,758.55 | +6.76% | 12.35% | -0.45 | -9.65% | -6.73% | 10.67 |
 | `buy_and_hold` | 106,650.00 | +6.65% | 12.39% | -0.46 | -9.97% | -6.84% | 0.00 |
-| `risk_parity` | 103,956.63 | +3.96% | 12.45% | -0.66 | -11.32% | -9.54% | 99.45 |
+| `risk_parity` | 103,882.84 | +3.88% | 12.39% | -0.67 | -11.50% | -9.61% | 87.19 |
 
 ## 3. Markowitz Max-Sharpe Optimal Allocation
 
