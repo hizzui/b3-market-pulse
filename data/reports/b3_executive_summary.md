@@ -1,7 +1,7 @@
 # B3 Market & Portfolio Pulse — Executive Summary (1Y)
 
-- **Generated (UTC):** 2026-12-23 23:50
-- **Market Data Timestamp:** 2026-12-23 20:50 BRT (Live Yahoo Finance)
+- **Generated (UTC):** 2026-12-24 02:00
+- **Market Data Timestamp:** 2026-12-23 23:00 BRT (Live Yahoo Finance)
 - **Risk-Free Benchmark (Selic):** 13.75% p.a.
 - **Data Quality Score:** 100.0% (PASS)
 
@@ -13,7 +13,7 @@
 | `ITUB4.SA` | Itaú Unibanco PN | 39.23 | +2.63% | 31.62% | -0.16 | -0.16 | -25.41% | 1.13 | -2.63% |
 | `WEGE3.SA` | WEG ON | 47.09 | -1.64% | 31.21% | -0.31 | -0.33 | -22.50% | 0.35 | -2.68% |
 | `MXRF11.SA` | Maxi Renda FII | 8.80 | +4.61% | 12.74% | -0.59 | -0.61 | -11.29% | 0.21 | -1.01% |
-| `VALE3.SA` | Vale ON | 55.10 | -22.30% | 29.78% | -1.15 | -1.10 | -37.70% | 0.43 | -3.33% |
+| `VALE3.SA` | Vale ON | 55.10 | -22.30% | 29.78% | -1.15 | -1.10 | -37.70% | 0.44 | -3.33% |
 
 ## 2. Rebalancing Strategy Backtest (R$ 100,000 Initial Capital)
 
@@ -22,7 +22,7 @@
 | `buy_and_hold` | 107,828.81 | +7.83% | 19.18% | -0.18 | -22.07% | +3.76% | 0.00 |
 | `monthly` | 107,813.81 | +7.81% | 18.94% | -0.18 | -20.52% | +3.74% | 39.88 |
 | `quarterly` | 107,271.21 | +7.27% | 18.86% | -0.21 | -20.99% | +3.20% | 18.43 |
-| `risk_parity` | 106,251.35 | +6.25% | 18.80% | -0.26 | -21.14% | +2.18% | 120.42 |
+| `risk_parity` | 106,251.36 | +6.25% | 18.80% | -0.26 | -21.14% | +2.18% | 120.42 |
 
 ## 3. Markowitz Max-Sharpe Optimal Allocation
 
@@ -31,9 +31,9 @@
 
 ## 4. Top Return Correlations
 
-- `ITUB4.SA` vs `^BVSP`: **+0.892** (HIGH_POSITIVE)
-- `PETR4.SA` vs `^BVSP`: **+0.412** (MODERATE)
-- `MXRF11.SA` vs `^BVSP`: **+0.401** (MODERATE)
+- `ITUB4.SA` vs `^BVSP`: **+0.893** (HIGH_POSITIVE)
+- `PETR4.SA` vs `^BVSP`: **+0.411** (MODERATE)
+- `MXRF11.SA` vs `^BVSP`: **+0.406** (MODERATE)
 
 ## 5. Active Technical & Risk Alerts
 
