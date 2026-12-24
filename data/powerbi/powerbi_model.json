@@ -1,6 +1,6 @@
 {
   "schema": "star_schema_v1",
-  "generated_at": "2026-12-24T19:28:01.388323+00:00",
+  "generated_at": "2026-12-24T23:44:24.229080+00:00",
   "source_database": "market_data.db",
   "tables": {
     "dim_assets": {
