@@ -1,7 +1,7 @@
 # B3 Market & Portfolio Pulse — Executive Summary (1Y)
 
-- **Generated (UTC):** 2026-12-31 01:05
-- **Market Data Timestamp:** 2026-12-30 22:05 BRT (Live Yahoo Finance)
+- **Generated (UTC):** 2026-12-31 02:00
+- **Market Data Timestamp:** 2026-12-30 23:00 BRT (Fallback)
 - **Risk-Free Benchmark (Selic):** 13.75% p.a.
 - **Data Quality Score:** 100.0% (PASS)
 
@@ -9,37 +9,37 @@
 
 | Ticker | Asset | Close (R$) | Return % | Ann. Vol % | Sharpe | Sortino | Max DD % | Beta | VaR 95% |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `PETR4.SA` | Petrobras PN | 41.80 | +52.87% | 32.23% | 1.11 | 1.06 | -32.88% | 0.53 | -2.95% |
-| `ITUB4.SA` | Itaú Unibanco PN | 39.47 | +2.89% | 31.61% | -0.16 | -0.15 | -25.41% | 1.13 | -2.63% |
-| `WEGE3.SA` | WEG ON | 47.27 | -1.73% | 31.20% | -0.32 | -0.33 | -22.50% | 0.35 | -2.68% |
-| `MXRF11.SA` | Maxi Renda FII | 8.85 | +5.10% | 12.81% | -0.55 | -0.57 | -11.29% | 0.21 | -1.01% |
-| `VALE3.SA` | Vale ON | 54.06 | -22.77% | 29.79% | -1.17 | -1.12 | -38.31% | 0.43 | -3.33% |
+| `WEGE3.SA` | WEG ON | 49.99 | +30.28% | 24.95% | 0.67 | 0.64 | -23.36% | -0.03 | -2.63% |
+| `VALE3.SA` | Vale ON | 73.18 | +12.41% | 26.48% | 0.09 | 0.09 | -21.67% | -0.07 | -2.79% |
+| `PETR4.SA` | Petrobras PN | 33.05 | -4.78% | 26.93% | -0.53 | -0.56 | -21.75% | 0.09 | -2.53% |
+| `MXRF11.SA` | Maxi Renda FII | 10.68 | +4.71% | 9.53% | -0.82 | -0.82 | -9.16% | 0.04 | -0.94% |
+| `ITUB4.SA` | Itaú Unibanco PN | 26.81 | -11.31% | 21.11% | -1.08 | -1.06 | -27.16% | 0.01 | -2.14% |
 
 ## 2. Rebalancing Strategy Backtest (R$ 100,000 Initial Capital)
 
 | Strategy | Final Capital (R$) | Return % | Ann. Vol % | Sharpe | Max DD % | Alpha vs IBOV | Costs (R$) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `buy_and_hold` | 107,814.61 | +7.81% | 19.18% | -0.18 | -22.03% | +3.48% | 0.00 |
-| `monthly` | 107,773.04 | +7.77% | 18.95% | -0.18 | -20.52% | +3.44% | 39.65 |
-| `quarterly` | 107,264.76 | +7.26% | 18.87% | -0.21 | -20.99% | +2.93% | 18.26 |
-| `risk_parity` | 106,228.64 | +6.23% | 18.81% | -0.26 | -21.14% | +1.90% | 119.94 |
+| `monthly` | 108,394.30 | +8.39% | 12.29% | -0.33 | -9.21% | -5.10% | 30.48 |
+| `quarterly` | 107,593.35 | +7.59% | 12.38% | -0.39 | -9.40% | -5.90% | 13.80 |
+| `buy_and_hold` | 106,650.00 | +6.65% | 12.39% | -0.46 | -9.97% | -6.84% | 0.00 |
+| `risk_parity` | 105,903.28 | +5.90% | 12.19% | -0.52 | -10.39% | -7.59% | 86.71 |
 
 ## 3. Markowitz Max-Sharpe Optimal Allocation
 
-- **Expected Return:** 41.06% | **Volatility:** 27.53% | **Sharpe:** 0.99
-- **Weights:** PETR4.SA: 82.8%, VALE3.SA: 0.9%, ITUB4.SA: 9.6%, WEGE3.SA: 2.5%, MXRF11.SA: 4.2%
+- **Expected Return:** 25.31% | **Volatility:** 19.62% | **Sharpe:** 0.59
+- **Weights:** PETR4.SA: 1.3%, VALE3.SA: 16.2%, ITUB4.SA: 1.9%, WEGE3.SA: 77.1%, MXRF11.SA: 3.5%
 
 ## 4. Top Return Correlations
 
-- `ITUB4.SA` vs `^BVSP`: **+0.893** (HIGH_POSITIVE)
-- `PETR4.SA` vs `^BVSP`: **+0.412** (MODERATE)
-- `MXRF11.SA` vs `^BVSP`: **+0.406** (MODERATE)
+- `ITUB4.SA` vs `MXRF11.SA`: **+0.075** (DIVERSIFYING)
+- `WEGE3.SA` vs `MXRF11.SA`: **+0.073** (DIVERSIFYING)
+- `MXRF11.SA` vs `^BVSP`: **+0.073** (DIVERSIFYING)
 
 ## 5. Active Technical & Risk Alerts
 
-- **[HIGH]** `VALE3.SA` — VALE3.SA recorded -38.3% max drawdown in 1Y.
-- **[HIGH]** `PETR4.SA` — PETR4.SA recorded -32.9% max drawdown in 1Y.
-- **[HIGH]** `ITUB4.SA` — ITUB4.SA recorded -25.4% max drawdown in 1Y.
-- **[HIGH]** `WEGE3.SA` — WEGE3.SA recorded -22.5% max drawdown in 1Y.
-- **[MEDIUM]** `PETR4.SA` — PETR4.SA annualized volatility at 32.2% exceeds 30% risk threshold.
-- **[MEDIUM]** `ITUB4.SA` — ITUB4.SA annualized volatility at 31.6% exceeds 30% risk threshold.
+- **[HIGH]** `ITUB4.SA` — ITUB4.SA recorded -27.2% max drawdown in 1Y.
+- **[HIGH]** `WEGE3.SA` — WEGE3.SA recorded -23.4% max drawdown in 1Y.
+- **[HIGH]** `PETR4.SA` — PETR4.SA recorded -21.8% max drawdown in 1Y.
+- **[HIGH]** `VALE3.SA` — VALE3.SA recorded -21.7% max drawdown in 1Y.
+- **[MEDIUM]** `VALE3.SA` — VALE3.SA trading 5.1% below its 20-day moving average.
+- **[INFO]** `ITUB4.SA` — ITUB4.SA trading 5.0% above its 20-day moving average.
