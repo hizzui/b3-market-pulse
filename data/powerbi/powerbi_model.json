@@ -1,6 +1,6 @@
 {
   "schema": "star_schema_v1",
-  "generated_at": "2027-01-01T01:35:44.289865+00:00",
+  "generated_at": "2027-01-01T02:15:55.126170+00:00",
   "source_database": "market_data.db",
   "tables": {
     "dim_assets": {
@@ -9,12 +9,12 @@
       "file": "dim_assets.csv"
     },
     "dim_calendar": {
-      "rows": 252,
+      "rows": 249,
       "primary_key": "date",
       "file": "dim_calendar.csv"
     },
     "fact_daily_prices": {
-      "rows": 1260,
+      "rows": 1245,
       "foreign_keys": [
         "date -> dim_calendar.date",
         "ticker -> dim_assets.ticker"
