@@ -1,7 +1,7 @@
 # B3 Market & Portfolio Pulse — Executive Summary (1Y)
 
-- **Generated (UTC):** 2027-01-02 01:43
-- **Market Data Timestamp:** 2027-01-01 22:43 BRT (Live Yahoo Finance)
+- **Generated (UTC):** 2027-01-02 02:17
+- **Market Data Timestamp:** 2027-01-01 23:17 BRT (Live Yahoo Finance)
 - **Risk-Free Benchmark (Selic):** 13.75% p.a.
 - **Data Quality Score:** 100.0% (PASS)
 
@@ -22,7 +22,7 @@
 | `buy_and_hold` | 108,012.49 | +8.01% | 19.18% | -0.17 | -22.03% | +3.30% | 0.00 |
 | `monthly` | 107,896.81 | +7.90% | 18.94% | -0.18 | -20.52% | +3.18% | 41.90 |
 | `quarterly` | 107,387.01 | +7.39% | 18.87% | -0.20 | -20.99% | +2.67% | 21.42 |
-| `risk_parity` | 106,347.68 | +6.35% | 18.81% | -0.26 | -21.14% | +1.64% | 125.18 |
+| `risk_parity` | 106,347.71 | +6.35% | 18.81% | -0.26 | -21.14% | +1.64% | 125.18 |
 
 ## 3. Markowitz Max-Sharpe Optimal Allocation
 
